@@ -1,0 +1,221 @@
+/* ============================================================
+   6. ROLEPLAY STUDIO / DIALOGUE (STEP-BY-STEP REVEAL - SOFT UI)
+   ============================================================ */
+
+.dialogue-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  max-width: 880px;
+  width: 100%;
+  margin: 1rem auto 0.25rem;
+}
+
+.dialogue-scenario-card {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+  border: 1px solid var(--soft-hairline);
+  border-radius: 24px;
+  padding: 1.45rem 1.85rem;
+  box-shadow: var(--neu-out);
+}
+
+.scenario-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.scenario-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  padding: 0.24rem 0.7rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(232, 122, 61, 0.22);
+}
+
+.scenario-meta h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--soft-text);
+}
+
+.scenario-description {
+  font-size: 1.02rem;
+  color: var(--soft-muted);
+  margin-bottom: 0.95rem;
+}
+
+.roles-pills {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.role-pill {
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.36rem 0.92rem;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  box-shadow: var(--neu-sm);
+}
+
+.role-pill.role-a {
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  border: 1px solid rgba(232, 122, 61, 0.28);
+}
+
+.role-pill.role-b {
+  background-color: var(--soft-success-bg);
+  color: var(--soft-success-text);
+  border: 1px solid rgba(93, 184, 138, 0.38);
+}
+
+.dialogue-chat-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  min-height: 260px;
+}
+
+.chat-turn-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 85%;
+  animation: fadeIn 0.3s ease;
+}
+
+.chat-turn-bubble.speaker-a {
+  align-self: flex-start;
+}
+
+.chat-turn-bubble.speaker-b {
+  align-self: flex-end;
+}
+
+.turn-author-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--soft-muted);
+  padding: 0 0.35rem;
+}
+
+.speaker-b .turn-author-badge {
+  text-align: right;
+}
+
+.turn-bubble-body {
+  border-radius: 20px;
+  padding: 1.15rem 1.55rem;
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+  position: relative;
+  transition: var(--transition);
+}
+
+.speaker-a .turn-bubble-body {
+  background: linear-gradient(145deg, #FCF8F2, #F6EBDD);
+  border-bottom-left-radius: 6px;
+  border-left: 4px solid var(--soft-orange);
+}
+
+.speaker-b .turn-bubble-body {
+  background: linear-gradient(145deg, #F4FBF7, #E5F3EB);
+  border-bottom-right-radius: 6px;
+  border-right: 4px solid var(--soft-success-border);
+}
+
+.turn-english {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--soft-text);
+  line-height: 1.35;
+}
+
+.turn-spanish {
+  font-size: 0.96rem;
+  color: var(--soft-muted);
+  font-style: italic;
+  margin-top: 0.45rem;
+  border-top: 1px dashed rgba(125, 103, 86, 0.25);
+  padding-top: 0.45rem;
+}
+
+.chat-turn-bubble.past-turn {
+  opacity: 0.62;
+  transform: scale(0.98);
+  transition: var(--transition);
+}
+
+.chat-turn-bubble.active-turn {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.chat-turn-bubble.active-turn .turn-bubble-body {
+  box-shadow: var(--neu-out);
+}
+
+.dialogue-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.btn-dialogue-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 1.55rem;
+  border-radius: var(--radius-full);
+  background-color: var(--soft-elevated);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-dialogue-audio:hover {
+  background-color: #FFFFFF;
+  color: var(--soft-orange-hover);
+  transform: translateY(-2px);
+}
+
+.btn-dialogue-audio:active {
+  box-shadow: var(--neu-in);
+  transform: translateY(0);
+}
+
+.btn-next-turn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.12rem;
+  padding: 0.92rem 2.2rem;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 680px) {
+  .chat-turn-bubble {
+    max-width: 95%;
+  }
+  .dialogue-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,419 @@
+/* ============================================================
+   SOFT UI (NEUMORPHISM) SHARED THEME SHELL
+   Grounded Warm Sand-Cream Palette (#EFE5D8) + Pastel Accents
+   ============================================================ */
+
+body.soft-ui-pilot {
+  --soft-bg: #EFE5D8;
+  --soft-surface: #F6EDE2;
+  --soft-elevated: #FAF4EC;
+  --soft-recessed: #E5D7C6;
+  --soft-text: #2D1F16;
+  --soft-muted: #76604F;
+  --soft-subtle: #9A8270;
+  --soft-orange: #E87A3D;
+  --soft-orange-hover: #D4672B;
+  --soft-orange-soft: #FBE4CE;
+  --soft-hairline: rgba(176, 145, 116, 0.24);
+  --soft-highlight: rgba(255, 255, 255, 0.85);
+  --soft-success-bg: #E3F4EB;
+  --soft-success-border: #5DB88A;
+  --soft-success-text: #1F6844;
+  --soft-error-bg: #FDE7E7;
+  --soft-error-border: #E27272;
+  --soft-error-text: #992B2B;
+
+  --neu-out: 10px 10px 22px rgba(186, 157, 127, 0.48), -7px -7px 18px rgba(255, 255, 255, 0.88), inset 1px 1px 0 var(--soft-highlight);
+  --neu-sm: 5px 5px 12px rgba(186, 157, 127, 0.42), -4px -4px 10px rgba(255, 255, 255, 0.86), inset 1px 1px 0 var(--soft-highlight);
+  --neu-in: inset 4px 4px 10px rgba(186, 157, 127, 0.48), inset -4px -4px 10px rgba(255, 255, 255, 0.82);
+
+  background-color: var(--soft-bg);
+  color: var(--soft-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.soft-ui-pilot .eca-duotone-fill {
+  fill: rgba(232, 122, 61, 0.22);
+}
+
+body.soft-ui-pilot .tab-btn.active .eca-duotone-fill,
+body.soft-ui-pilot .brand-icon .eca-duotone-fill,
+body.soft-ui-pilot .flip-action-btn .eca-duotone-fill,
+body.soft-ui-pilot .tool-btn.highlight:hover .eca-duotone-fill,
+body.soft-ui-pilot .speak-btn-card:hover .eca-duotone-fill,
+body.soft-ui-pilot .action-btn.primary-soft:hover .eca-duotone-fill {
+  fill: rgba(255, 255, 255, 0.26);
+}
+
+/* Header & Navigation */
+body.soft-ui-pilot .top-nav {
+  background-color: rgba(239, 229, 216, 0.94);
+  border-bottom: 1px solid rgba(176, 145, 116, 0.28);
+  box-shadow: 0 4px 16px rgba(186, 157, 127, 0.22);
+}
+
+body.soft-ui-pilot .brand-icon {
+  background: linear-gradient(145deg, #F4A261, #E06D2D);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .brand-text h1 {
+  background: linear-gradient(to right, #2D1F16, #6E4F3A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.soft-ui-pilot .sidebar {
+  background-color: rgba(246, 237, 226, 0.72);
+  border-right: 1px solid rgba(176, 145, 116, 0.25);
+  box-shadow: 4px 0 16px rgba(186, 157, 127, 0.16);
+}
+
+body.soft-ui-pilot .sidebar-label {
+  color: var(--soft-subtle);
+}
+
+body.soft-ui-pilot .activity-tabs {
+  background-color: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+
+body.soft-ui-pilot .tab-btn {
+  color: var(--soft-muted);
+  border-radius: 14px;
+  border: 1px solid transparent;
+}
+
+body.soft-ui-pilot .tab-btn:hover {
+  color: var(--soft-text);
+  background-color: var(--soft-elevated);
+  border-color: var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .tab-btn.active {
+  background: linear-gradient(145deg, #F28B4E, #E06D2D);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 5px 5px 12px rgba(212, 103, 43, 0.35), -3px -3px 8px rgba(255, 255, 255, 0.7);
+}
+
+body.soft-ui-pilot .action-btn.primary-soft {
+  background-color: var(--soft-elevated);
+  color: var(--soft-orange-hover);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .action-btn.primary-soft:hover {
+  background: linear-gradient(145deg, #F28B4E, #E06D2D);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+body.soft-ui-pilot .action-btn.icon-only {
+  background-color: var(--soft-elevated);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.soft-ui-pilot .action-btn.icon-only:hover {
+  background-color: #FFFFFF;
+  color: var(--soft-orange-hover);
+}
+
+body.soft-ui-pilot .action-btn.icon-only.muted {
+  background-color: var(--soft-recessed);
+  color: var(--soft-subtle);
+  box-shadow: var(--neu-in);
+  opacity: 1;
+}
+
+/* Shared Activity Header, Counters & Buttons */
+body.soft-ui-pilot .activity-header {
+  border-bottom: 1px solid rgba(176, 145, 116, 0.32);
+}
+
+body.soft-ui-pilot .activity-info h2 {
+  color: var(--soft-text);
+}
+
+body.soft-ui-pilot .activity-info p {
+  color: var(--soft-muted);
+}
+
+body.soft-ui-pilot .activity-micro-hint {
+  color: var(--soft-subtle);
+  font-size: 0.73rem;
+  margin-top: 1.15rem;
+}
+
+body.soft-ui-pilot .counter-badge {
+  background-color: var(--soft-recessed);
+  color: var(--soft-orange-hover);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-in);
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-full);
+}
+
+body.soft-ui-pilot .counter-badge.soft {
+  background-color: var(--soft-surface);
+  color: var(--soft-muted);
+  box-shadow: var(--neu-in);
+}
+
+body.soft-ui-pilot .tool-btn {
+  background-color: var(--soft-elevated);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-hairline);
+  border-radius: var(--radius-full);
+  padding: 0.55rem 1.05rem;
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .tool-btn:hover {
+  background-color: #FFFFFF;
+  color: var(--soft-orange-hover);
+  transform: translateY(-1px);
+}
+
+body.soft-ui-pilot .tool-btn:active {
+  box-shadow: var(--neu-in);
+  transform: translateY(0);
+}
+
+body.soft-ui-pilot .tool-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: var(--neu-in);
+  background-color: var(--soft-recessed);
+  color: var(--soft-subtle);
+  transform: none;
+}
+
+body.soft-ui-pilot .tool-btn:disabled:hover {
+  background-color: var(--soft-recessed);
+  color: var(--soft-subtle);
+  transform: none;
+}
+
+body.soft-ui-pilot .tool-btn.is-on {
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  border-color: rgba(232, 122, 61, 0.35);
+}
+
+body.soft-ui-pilot .mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background-color: var(--soft-recessed);
+  padding: 0.28rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-in);
+}
+
+body.soft-ui-pilot .mode-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: none;
+  background: transparent;
+  color: var(--soft-muted);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.38rem 0.82rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+body.soft-ui-pilot .mode-switch-btn:hover {
+  color: var(--soft-text);
+}
+
+body.soft-ui-pilot .mode-switch-btn.active {
+  background: linear-gradient(145deg, #F28B4E, #E06D2D);
+  color: #ffffff;
+  box-shadow: 3px 3px 8px rgba(212, 103, 43, 0.32), -2px -2px 5px rgba(255, 255, 255, 0.6);
+}
+
+body.soft-ui-pilot .mode-switch-btn.active .eca-duotone-fill {
+  fill: rgba(255, 255, 255, 0.26);
+}
+
+.modal-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-mode-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+body.soft-ui-pilot .modal-mode-bar {
+  background-color: var(--soft-bg);
+  border-bottom-color: var(--soft-hairline);
+}
+
+body.soft-ui-pilot .modal-mode-label {
+  color: var(--soft-muted);
+}
+
+body.soft-ui-pilot .tool-btn.highlight {
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  border: 1px solid rgba(232, 122, 61, 0.32);
+}
+
+body.soft-ui-pilot .tool-btn.highlight:hover {
+  background: linear-gradient(145deg, #F28B4E, #E06D2D);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+body.soft-ui-pilot .nav-arrow-btn {
+  background-color: var(--soft-elevated);
+  color: var(--soft-text);
+  border: 1px solid var(--soft-hairline);
+  border-radius: var(--radius-full);
+  padding: 0.85rem 1.75rem;
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .nav-arrow-btn:hover {
+  background-color: #FFFFFF;
+  color: var(--soft-orange-hover);
+  transform: translateY(-2px);
+}
+
+body.soft-ui-pilot .nav-arrow-btn:active {
+  box-shadow: var(--neu-in);
+  transform: translateY(0);
+}
+
+body.soft-ui-pilot .btn-check-main {
+  background: linear-gradient(145deg, #F28B4E, #DF6C2B);
+  box-shadow: var(--neu-sm);
+}
+
+body.soft-ui-pilot .btn-check-main:hover {
+  background: linear-gradient(145deg, #EA7A3D, #CC5D20);
+}
+
+/* Modals & Toast */
+body.soft-ui-pilot .modal-backdrop {
+  background-color: rgba(45, 31, 22, 0.42);
+}
+
+body.soft-ui-pilot .modal-card {
+  background-color: var(--soft-bg);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: 18px 18px 40px rgba(135, 108, 84, 0.35), -8px -8px 24px rgba(255, 255, 255, 0.7);
+}
+
+body.soft-ui-pilot .modal-header {
+  border-bottom-color: var(--soft-hairline);
+}
+
+body.soft-ui-pilot .modal-header h3 {
+  color: var(--soft-text);
+}
+
+body.soft-ui-pilot .modal-close-btn {
+  color: var(--soft-muted);
+}
+
+body.soft-ui-pilot .modal-close-btn:hover {
+  color: var(--soft-text);
+  background-color: rgba(232, 122, 61, 0.12);
+}
+
+body.soft-ui-pilot .modal-tabs {
+  background-color: var(--soft-surface);
+  border-bottom-color: var(--soft-hairline);
+}
+
+body.soft-ui-pilot .modal-tab-btn {
+  color: var(--soft-muted);
+}
+
+body.soft-ui-pilot .modal-tab-btn.active {
+  color: var(--soft-orange-hover);
+  border-bottom-color: var(--soft-orange);
+  background-color: rgba(232, 122, 61, 0.08);
+}
+
+body.soft-ui-pilot .file-drop-area,
+body.soft-ui-pilot .code-textarea,
+body.soft-ui-pilot .code-preview,
+body.soft-ui-pilot .custom-input,
+body.soft-ui-pilot .shortcut-item {
+  background-color: var(--soft-surface);
+  border-color: var(--soft-hairline);
+  color: var(--soft-text);
+  box-shadow: var(--neu-in);
+}
+
+body.soft-ui-pilot .code-preview {
+  color: #6B4226;
+}
+
+body.soft-ui-pilot .divider-text::before {
+  background-color: var(--soft-hairline);
+}
+
+body.soft-ui-pilot .divider-text span {
+  background-color: var(--soft-bg);
+  color: var(--soft-muted);
+}
+
+body.soft-ui-pilot .modal-footer {
+  background-color: var(--soft-surface);
+  border-top-color: var(--soft-hairline);
+}
+
+body.soft-ui-pilot kbd {
+  background-color: var(--soft-elevated);
+  border: 1px solid rgba(176, 145, 116, 0.45);
+  color: var(--soft-text);
+  box-shadow: 0 2px 0 rgba(176, 145, 116, 0.45);
+}
+
+body.soft-ui-pilot .tips-box {
+  background-color: var(--soft-orange-soft);
+  border-color: rgba(232, 122, 61, 0.35);
+}
+
+body.soft-ui-pilot .tips-box h4 {
+  color: var(--soft-orange-hover);
+}
+
+body.soft-ui-pilot .tips-box ul {
+  color: var(--soft-text);
+}
+
+body.soft-ui-pilot .toast-message {
+  background-color: var(--soft-elevated);
+  border: 1px solid var(--soft-hairline);
+  color: var(--soft-text);
+  box-shadow: var(--neu-out);
+}

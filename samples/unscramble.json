@@ -1,0 +1,27 @@
+[
+  {
+    "sentence": "I have lived in this city for five years.",
+    "hint": "Present Perfect Tense",
+    "translation": "He vivido en esta ciudad durante cinco años."
+  },
+  {
+    "sentence": "Could you please tell me how to get to the train station?",
+    "hint": "Polite Request for Directions",
+    "translation": "¿Podrías decirme por favor cómo llegar a la estación de tren?"
+  },
+  {
+    "sentence": "They will have finished their presentation by tomorrow morning.",
+    "hint": "Future Perfect Tense",
+    "translation": "Habrán terminado su presentación para mañana por la mañana."
+  },
+  {
+    "sentence": "She really enjoys reading English novels during the weekend.",
+    "hint": "Habits & Free Time",
+    "translation": "Ella disfruta mucho leer novelas en inglés durante el fin de semana."
+  },
+  {
+    "sentence": "If it rains this afternoon, we will stay at home.",
+    "hint": "First Conditional",
+    "translation": "Si llueve esta tarde, nos quedaremos en casa."
+  }
+]

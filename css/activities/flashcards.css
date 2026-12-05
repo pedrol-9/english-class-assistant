@@ -1,0 +1,196 @@
+/* ============================================================
+   1. FLASHCARDS COMPONENT (3D FLIP - SOFT UI)
+   ============================================================ */
+
+.flashcard-scene {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 740px;
+  margin: 1.5rem auto;
+  height: 390px;
+}
+
+.flashcard-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  user-select: none;
+}
+
+.flashcard-wrapper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 28px;
+  padding: 2.5rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-out);
+}
+
+.card-front {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+}
+
+.card-back {
+  background: linear-gradient(145deg, #F9EFE4, #EDE0D0);
+  transform: rotateY(180deg);
+}
+
+.card-tag {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 1.4rem;
+  box-shadow: var(--neu-sm);
+  border: 1px solid rgba(232, 122, 61, 0.22);
+}
+
+.card-tag.tag-meaning {
+  background-color: var(--soft-success-bg);
+  color: var(--soft-success-text);
+  border-color: rgba(93, 184, 138, 0.38);
+}
+
+.card-main-text {
+  font-size: 2.95rem;
+  font-weight: 800;
+  color: var(--soft-text);
+  margin-bottom: 0.95rem;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.card-main-text.meaning-text {
+  font-size: 2.25rem;
+  color: #3A291E;
+}
+
+.card-example-box {
+  background-color: var(--soft-bg);
+  border-radius: 18px;
+  padding: 1.05rem 1.4rem;
+  margin-top: 1rem;
+  max-width: 590px;
+  width: 100%;
+  border: 1px solid var(--soft-hairline);
+  border-left: 4px solid var(--soft-orange);
+  box-shadow: var(--neu-in);
+  text-align: left;
+}
+
+.example-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.card-example-box .example-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--soft-muted);
+}
+
+.card-example-box .example-english {
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--soft-text);
+  line-height: 1.4;
+}
+
+.example-translate-text {
+  font-size: 0.93rem;
+  font-style: italic;
+  color: var(--soft-muted);
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(125, 103, 86, 0.28);
+  line-height: 1.4;
+}
+
+.speak-btn-card {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--soft-elevated);
+  border: 1px solid var(--soft-hairline);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--soft-orange-hover);
+  box-shadow: var(--neu-sm);
+  transition: var(--transition);
+}
+
+.speak-btn-card:hover {
+  background: linear-gradient(145deg, #F28B4E, #E06D2D);
+  color: #ffffff;
+  border-color: transparent;
+  transform: scale(1.06);
+}
+
+.speak-btn-card:active {
+  box-shadow: var(--neu-in);
+  transform: scale(0.98);
+}
+
+.flashcard-nav-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.flip-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  padding: 0.9rem 2.1rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(145deg, #F28B4E, #DF6C2B);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 7px 7px 16px rgba(186, 157, 127, 0.58), -5px -5px 14px rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.flip-action-btn:hover {
+  background: linear-gradient(145deg, #EA7A3D, #CC5D20);
+  transform: translateY(-2px);
+}
+
+.flip-action-btn:active {
+  transform: translateY(0);
+  box-shadow: inset 3px 3px 8px rgba(154, 62, 14, 0.45);
+}

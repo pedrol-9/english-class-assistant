@@ -1,0 +1,40 @@
+{
+  "title": "At the Airport Check-in Counter",
+  "scenario": "Student A is the airline customer agent; Student B is the passenger checking bags.",
+  "roles": {
+    "A": "Agent (Student A)",
+    "B": "Passenger (Student B)"
+  },
+  "turns": [
+    {
+      "speaker": "A",
+      "english": "Good morning! May I see your passport and booking reference, please?",
+      "spanish": "¡Buenos días! ¿Puedo ver su pasaporte y código de reserva, por favor?"
+    },
+    {
+      "speaker": "B",
+      "english": "Good morning! Here you go. I have one checked bag and one carry-on.",
+      "spanish": "¡Buenos días! Aquí tiene. Tengo una maleta de bodega y un equipaje de mano."
+    },
+    {
+      "speaker": "A",
+      "english": "Thank you. Please place your suitcase on the luggage scale.",
+      "spanish": "Gracias. Por favor coloque su maleta en la báscula de equipaje."
+    },
+    {
+      "speaker": "B",
+      "english": "Sure. Is the weight within the 23-kilogram allowance?",
+      "spanish": "Seguro. ¿El peso está dentro del límite permitido de 23 kilos?"
+    },
+    {
+      "speaker": "A",
+      "english": "Yes, it is 21 kilos, so you are all set! Here is your boarding pass. Gate 14 opens at 10:15.",
+      "spanish": "Sí, pesa 21 kilos, ¡así que todo perfecto! Aquí tiene su pase de abordar. La puerta 14 abre a las 10:15."
+    },
+    {
+      "speaker": "B",
+      "english": "Thank you very much. Have a wonderful day!",
+      "spanish": "¡Muchas gracias! ¡Que tenga un excelente día!"
+    }
+  ]
+}

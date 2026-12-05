@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Class Assistant - Auxiliar Interactivo para Clases</title>
+
+  <!-- Base & Modular Activity Stylesheets -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/soft-ui.css">
+  <link rel="stylesheet" href="css/activities/flashcards.css">
+  <link rel="stylesheet" href="css/activities/memorama.css">
+  <link rel="stylesheet" href="css/activities/unscramble.css">
+  <link rel="stylesheet" href="css/activities/fillblanks.css">
+  <link rel="stylesheet" href="css/activities/columns.css">
+  <link rel="stylesheet" href="css/activities/sortit.css">
+  <link rel="stylesheet" href="css/activities/dialogue.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div id="app" class="app-container">
+    <!-- Top Bar Navigation -->
+    <header class="top-nav">
+      <div class="header-left">
+        <button id="btnToggleSidebar" class="action-btn icon-only" title="Ocultar o mostrar menú de actividades" aria-label="Alternar barra lateral"></button>
+        <div class="brand">
+          <div class="brand-icon" id="brandIcon"></div>
+          <div class="brand-text">
+            <h1>English Class Assistant</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Actions -->
+      <div class="global-actions">
+        <button id="btnLoadLesson" class="action-btn primary-soft" title="Cargar un archivo con todas las actividades">
+          <span id="btnLoadLessonIcon"></span> Clase Completa
+        </button>
+        <button id="btnToggleSound" class="action-btn icon-only" title="Efectos de sonido activados (clic para silenciar)" aria-label="Alternar efectos de sonido"></button>
+        <button id="btnHelp" class="action-btn icon-only" title="Atajos de teclado y ayuda" aria-label="Atajos de teclado y ayuda"></button>
+        <button id="btnFullscreen" class="action-btn icon-only" title="Alternar Pantalla Completa" aria-label="Alternar Pantalla Completa"></button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Collapsible Left Sidebar (mounted dynamically from js/activities/*.js) -->
+      <aside class="sidebar" id="appSidebar" aria-label="Actividades">
+        <div class="sidebar-label">Actividades</div>
+        <nav class="activity-tabs" id="activityTabs"></nav>
+      </aside>
+
+      <!-- Main Workspace Area (activity modules mount here) -->
+      <main class="main-content" id="mainContent"></main>
+    </div>
+
+    <!-- Generic Data Loader Modal -->
+    <div class="modal-backdrop" id="loaderModal" style="display:none;">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modalTitle">Cargar Contenido</h3>
+          <button class="modal-close-btn" id="modalCloseBtn">✕</button>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab-btn active" data-modaltab="input">1. Cargar Archivo o Pegar</button>
+          <button class="modal-tab-btn" data-modaltab="template">2. Ver Formato de Ejemplo</button>
+          <button class="modal-tab-btn" data-modaltab="prompt">3. 🤖 Copiar Prompt para IA</button>
+        </div>
+
+        <div class="modal-mode-bar" id="modalModeBar" style="display:none;">
+          <span class="modal-mode-label" id="modalModeLabel">Formato</span>
+          <div class="mode-switch" id="modalModeSwitch"></div>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-pane active" id="pane-input">
+            <div class="file-drop-area" id="fileDropZone">
+              <span class="drop-icon">📁</span>
+              <p>Arrastra un archivo <strong>.json</strong> o <strong>.txt</strong> aquí, o haz clic para buscar</p>
+              <input type="file" id="modalFileInput" accept=".json,.txt" style="display:none;">
+            </div>
+
+            <div class="divider-text"><span>O PEGA EL TEXTO / JSON DIRECTAMENTE AQUÍ</span></div>
+
+            <textarea id="modalTextarea" class="code-textarea"
+              placeholder="Pega aquí tu contenido JSON o texto plano..."></textarea>
+          </div>
+
+          <div class="modal-pane" id="pane-template">
+            <p class="pane-help-text">Puedes usar este ejemplo como plantilla para armar tus propios ejercicios:</p>
+            <pre class="code-preview" id="modalTemplatePreview"></pre>
+            <button class="tool-btn copy-btn" id="btnCopyTemplate">📋 Copiar Plantilla</button>
+          </div>
+
+          <div class="modal-pane" id="pane-prompt">
+            <p class="pane-help-text">Copia este prompt exacto y pégalo en <strong>ChatGPT, Gemini o Claude</strong>
+              para que te genere el JSON listo en 5 segundos:</p>
+            <div class="prompt-customizer">
+              <label>Tema o nivel que quieres practicar:</label>
+              <input type="text" id="promptTopicInput" class="custom-input"
+                placeholder="Ej: Past Simple, Vacaciones, Phrasal verbs con 'Get'...">
+            </div>
+            <pre class="code-preview prompt-box" id="modalPromptPreview"></pre>
+            <button class="btn-check-main copy-btn" id="btnCopyPrompt">📋 Copiar Prompt Listo para IA</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="tool-btn" id="modalCancelBtn">Cancelar</button>
+          <button class="btn-check-main" id="modalApplyBtn">Aplicar al Ejercicio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help & Keyboard Shortcuts Modal -->
+    <div class="modal-backdrop" id="helpModal" style="display:none;">
+      <div class="modal-card help-card">
+        <div class="modal-header">
+          <h3>Guía Rápida y Atajos de Teclado</h3>
+          <button class="modal-close-btn" id="helpCloseBtn">✕</button>
+        </div>
+        <div class="modal-body help-body">
+          <div class="shortcuts-grid">
+            <div class="shortcut-item">
+              <kbd>Espacio</kbd>
+              <span>Voltear tarjeta / Avanzar turno de diálogo</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>◀</kbd> <kbd>▶</kbd>
+              <span>Tarjeta anterior / siguiente / Frase anterior / siguiente</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Enter</kbd>
+              <span>Comprobar respuesta (en Frases Desordenadas)</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>⛶</kbd>
+              <span>Usa el botón de pantalla completa para Zoom / Meet</span>
+            </div>
+            <div class="shortcut-item">
+              <kbd>Esc</kbd>
+              <span>Cerrar cualquier ventana emergente</span>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <h4>💡 Consejos para la clase virtual:</h4>
+            <ul>
+              <li><strong>Audio nativo:</strong> Usa el botón de pronunciación 🔊 para que los estudiantes escuchen el
+                acento nativo estándar.</li>
+              <li><strong>Memorama interactivo:</strong> Haz que los alumnos usen las coordenadas (A1, C2...) en inglés
+                para practicar números y letras.</li>
+              <li><strong>Espacios [ ]:</strong> Escribe cualquier texto o párrafo y encierra entre corchetes
+                <code>[palabra]</code> lo que quieres que se vuelva un espacio en blanco.</li>
+              <li><strong>Prompts con IA:</strong> En el botón "Cargar" de cada actividad tienes una pestaña con el
+                prompt pre-redactado para pedirle a ChatGPT o Gemini tus ejercicios al instante.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-message"></div>
+  </div>
+
+  <!-- Core & Activity Modules (classic defer scripts for 100% file:// compatibility) -->
+  <script defer src="js/core.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/activities/flashcards.js"></script>
+  <script defer src="js/activities/memorama.js"></script>
+  <script defer src="js/activities/unscramble.js"></script>
+  <script defer src="js/activities/fillblanks.js"></script>
+  <script defer src="js/activities/columns.js"></script>
+  <script defer src="js/activities/sortit.js"></script>
+  <script defer src="js/activities/dialogue.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+
+</html>

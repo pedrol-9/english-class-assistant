@@ -1,0 +1,153 @@
+/* ============================================================
+   4. GAP FILL COMPONENT [ ] (SOFT UI)
+   ============================================================ */
+
+.cloze-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-width: 940px;
+  width: 100%;
+  margin: 1rem auto 0.25rem;
+}
+
+.cloze-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.cloze-title-bar h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--soft-text);
+}
+
+.cloze-hint-banner {
+  background-color: var(--soft-orange-soft);
+  border: 1px solid rgba(232, 122, 61, 0.28);
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-full);
+  color: var(--soft-orange-hover);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--neu-sm);
+}
+
+.cloze-hint-banner[hidden] {
+  display: none;
+}
+
+.cloze-paragraph-box {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+  border: 1px solid var(--soft-hairline);
+  border-radius: 24px;
+  padding: 2.2rem;
+  font-size: 1.45rem;
+  line-height: 2.35;
+  color: var(--soft-text);
+  box-shadow: var(--neu-out);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.cloze-paragraph-box.is-paragraph-mode {
+  font-size: 1.32rem;
+  line-height: 2.25;
+}
+
+.cloze-blank-input {
+  display: inline-block;
+  width: 11.5ch;
+  min-width: 8ch;
+  max-width: 100%;
+  margin: 0 0.35rem;
+  padding: 0.18rem 0.7rem;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--soft-text);
+  background-color: var(--soft-bg);
+  border: 1.5px dashed rgba(176, 145, 116, 0.65);
+  border-radius: 12px;
+  box-shadow: var(--neu-in);
+  transition: var(--transition);
+}
+
+.cloze-blank-input::placeholder {
+  color: var(--soft-subtle);
+  opacity: 0.85;
+}
+
+.cloze-blank-input:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--soft-orange);
+  background-color: #FFFBF6;
+  box-shadow: var(--neu-in), 0 0 0 3px rgba(232, 122, 61, 0.18);
+}
+
+.cloze-blank-input.correct {
+  border-color: var(--soft-success-border);
+  background-color: var(--soft-success-bg);
+  color: var(--soft-success-text);
+  border-style: solid;
+  box-shadow: none;
+}
+
+.cloze-blank-input.wrong {
+  border-color: var(--soft-error-border);
+  background-color: var(--soft-error-bg);
+  color: var(--soft-error-text);
+  border-style: solid;
+  box-shadow: none;
+}
+
+/* Verified Translation (shown after 100% correct check) */
+.cloze-translation {
+  font-size: 0.96rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--soft-success-text);
+  background-color: rgba(227, 244, 235, 0.72);
+  border: 1px solid rgba(93, 184, 138, 0.35);
+  border-radius: 14px;
+  padding: 0.68rem 1.15rem;
+  text-align: center;
+  animation: fadeIn 0.25s ease;
+}
+
+.cloze-translation[hidden] {
+  display: none;
+}
+
+.cloze-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.cloze-actions .btn-check-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 680px) {
+  .cloze-paragraph-box {
+    padding: 1.45rem;
+    font-size: 1.2rem;
+  }
+  .cloze-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

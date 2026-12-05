@@ -1,0 +1,160 @@
+/* ============================================================
+   2. MEMORY GRID COMPONENT (COORDINATES A1, B2 - SOFT UI)
+   ============================================================ */
+
+.memorama-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 980px;
+  width: 100%;
+  margin: 1.25rem auto 0.5rem;
+}
+
+.memo-grid-wrapper {
+  display: grid;
+  gap: 1rem;
+  user-select: none;
+}
+
+.memo-card {
+  height: 132px;
+  position: relative;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.memo-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px;
+}
+
+.memo-card.flipped .memo-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memo-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.9rem;
+  text-align: center;
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-out);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Face Down: Warm Cream Card with Recessed Coordinate Pill */
+.memo-face-back {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+}
+
+.memo-card:not(.flipped):hover .memo-face-back {
+  border-color: rgba(232, 122, 61, 0.45);
+  box-shadow: 10px 10px 22px rgba(186, 157, 127, 0.55), -7px -7px 18px rgba(255, 255, 255, 0.92), inset 1px 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
+
+.memo-coordinate-badge {
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--soft-orange-hover);
+  background-color: var(--soft-orange-soft);
+  padding: 0.35rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(232, 122, 61, 0.22);
+  box-shadow: var(--neu-sm);
+  letter-spacing: 0.03em;
+}
+
+/* Face Up: Revealed Content */
+.memo-face-front {
+  background: linear-gradient(145deg, #FFFBF6, #F7E8D6);
+  border-color: rgba(232, 122, 61, 0.35);
+  transform: rotateY(180deg);
+}
+
+.memo-card.flipped:not(.matched):not(.shake):hover .memo-face-front {
+  border-color: rgba(232, 122, 61, 0.65);
+}
+
+.memo-coord-corner {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--soft-subtle);
+}
+
+.memo-card-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--soft-text);
+  line-height: 1.3;
+}
+
+/* Matched: Harmonious Pastel Sage Green */
+.memo-card.matched .memo-face-front {
+  background: linear-gradient(145deg, #EAF8F0, #D7EFE2);
+  border: 1.5px solid var(--soft-success-border);
+  box-shadow: 6px 6px 16px rgba(93, 184, 138, 0.28), -5px -5px 12px rgba(255, 255, 255, 0.85), inset 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.memo-card.matched .memo-card-text {
+  color: var(--soft-success-text);
+}
+
+.memo-card.matched .memo-coord-corner {
+  color: rgba(31, 104, 68, 0.65);
+}
+
+.memo-card.matched {
+  cursor: default;
+}
+
+/* Mismatch: Harmonious Pastel Coral Red + Shake */
+.memo-card.shake .memo-face-front {
+  background: linear-gradient(145deg, #FEF0F0, #FADADA);
+  border: 1.5px solid var(--soft-error-border);
+  box-shadow: 6px 6px 16px rgba(226, 114, 114, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.82);
+}
+
+.memo-card.shake .memo-card-text {
+  color: var(--soft-error-text);
+}
+
+.memo-card.shake {
+  animation: shake 0.42s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+@media (max-width: 720px) {
+  .memo-grid-wrapper {
+    gap: 0.7rem;
+  }
+  .memo-card {
+    height: 110px;
+  }
+  .memo-coordinate-badge {
+    font-size: 1.45rem;
+    padding: 0.28rem 0.75rem;
+  }
+}

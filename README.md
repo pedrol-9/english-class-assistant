@@ -61,6 +61,28 @@ Cada pestaña tiene un botón verde destacado: **`📂 Cargar...`**. Al hacer cl
 2. **Ver Formato de Ejemplo:** Te muestra la estructura exacta para que la copies o la uses de guía.
 3. **🤖 Copiar Prompt para IA:** ¡La función más rápida! Puedes escribir el tema que deseas (ej. *"Past Continuous"* o *"Food and Restaurants"*) y hacer clic en **Copiar Prompt Listo para IA**. Pégalo en ChatGPT, Gemini o Claude y te devolverá el JSON exacto listo para pegar.
 
+### Formato JSON de Sort It!
+Cada categoría contiene una lista de objetos. `text` es la oración en inglés; encierra entre corchetes la palabra que se ocultará. La pista se muestra al seleccionar la tarjeta y la traducción aparece al clasificarla correctamente.
+
+```json
+{
+  "Category 1": [
+    {
+      "text": "Full English sentence here.",
+      "hint": "Pista breve en inglés",
+      "translation": "Traducción natural de la oración al español."
+    }
+  ],
+  "Category 2": [
+    {
+      "text": "Full English sentence here.",
+      "hint": "Pista breve en inglés",
+      "translation": "Traducción natural de la oración al español."
+    }
+  ]
+}
+```
+
 ### 📦 Cargar Clase Completa (Un Solo Archivo)
 En la barra superior encontrarás el botón **`📦 Clase Completa`**. Te permite cargar un solo archivo JSON que contenga las 6 actividades preparadas para toda tu sesión de clase. Puedes ver el ejemplo en `samples/full_lesson.json`.
 

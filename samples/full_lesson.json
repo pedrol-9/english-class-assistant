@@ -33,6 +33,22 @@
     { "left": "Look forward to", "right": "Esperar algo con entusiasmo" },
     { "left": "Run out of", "right": "Quedarse sin existencias" }
   ],
+  "sort_it": {
+    "Some": [
+      {
+        "text": "Would you like [some] coffee?",
+        "hint": "Use it when making a polite offer.",
+        "translation": "¿Te gustaría un poco de café?"
+      }
+    ],
+    "Any": [
+      {
+        "text": "Are there [any] eggs in the fridge?",
+        "hint": "Use it in a general question.",
+        "translation": "¿Hay huevos en el refrigerador?"
+      }
+    ]
+  },
   "dialogue": {
     "title": "At the Airport Check-in Counter",
     "scenario": "Student A is the airline customer agent; Student B is the passenger checking bags.",

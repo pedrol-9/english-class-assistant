@@ -2,13 +2,41 @@
    6. SORT IT! / CATEGORY ASSOCIATION (SOFT UI)
    ============================================================ */
 
+body.sort-viewport-layout {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.sort-viewport-layout .app-container {
+  height: 100%;
+  min-height: 0;
+}
+
+body.sort-viewport-layout .main-content,
+body.sort-viewport-layout .tab-content.active {
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.sort-viewport-layout .main-content {
+  padding-bottom: 0.75rem;
+}
+
 .sort-workspace {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 1.4rem;
-  max-width: 1060px;
+  gap: 0.8rem;
+  max-width: 100%;
   width: 100%;
-  margin: 0.75rem auto 0.25rem;
+  min-height: 0;
+  margin: 0.75rem auto 0;
+}
+
+body.sort-viewport-layout .sort-workspace .activity-micro-hint {
+  margin-top: 0;
 }
 
 /* General Pool (Full Pool Mode) */
@@ -40,6 +68,27 @@
   box-shadow: var(--neu-in);
 }
 
+.sort-pool-box.is-full-pool {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  align-items: start;
+  gap: 0.7rem;
+  max-height: min(32vh, 280px);
+  overflow-y: auto;
+}
+
+.sort-pool-box.is-full-pool .sort-item-pill {
+  min-width: 0;
+  align-items: stretch;
+  overflow-wrap: anywhere;
+}
+
+.sort-pool-box.is-full-pool .sort-pool-empty {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
 .sort-pool-empty {
   color: var(--soft-success-text);
   font-weight: 700;
@@ -50,6 +99,9 @@
 }
 
 .sort-item-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   font-family: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -60,7 +112,9 @@
   border: 1px solid var(--soft-hairline);
   box-shadow: var(--neu-sm);
   cursor: grab;
+  max-width: 100%;
   text-align: left;
+  white-space: normal;
   line-height: 1.35;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   user-select: none;
@@ -163,6 +217,8 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .sort-single-index {
@@ -172,6 +228,50 @@
   color: var(--soft-orange-hover);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+}
+
+.sort-item-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(176, 145, 116, 0.25);
+  color: var(--soft-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.sort-item-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.68rem 1rem;
+  border: 1px solid rgba(232, 122, 61, 0.28);
+  border-radius: 16px;
+  background-color: var(--soft-orange-soft);
+  color: var(--soft-orange-hover);
+  box-shadow: var(--neu-sm);
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.sort-item-hint .eca-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.sort-item-translation {
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.sort-item-translation strong {
+  color: var(--soft-text);
+  font-weight: 800;
 }
 
 .sort-single-text {
@@ -213,6 +313,7 @@
 
 .sort-gap {
   display: inline-block;
+  min-width: 6ch;
   padding: 0 0.3rem;
   margin: 0 0.12rem;
   border-bottom: 2px dashed rgba(212, 103, 43, 0.7);
@@ -220,6 +321,7 @@
   font-family: var(--font-mono);
   font-weight: 800;
   letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .sort-revealed-word {
@@ -233,9 +335,12 @@
 /* Category Buckets Grid */
 .sort-buckets-grid {
   display: grid;
+  flex: 1;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
   gap: 1.25rem;
   align-items: stretch;
+  min-height: 0;
 }
 
 .sort-bucket {
@@ -243,11 +348,11 @@
   border: 1.5px solid var(--soft-hairline);
   border-radius: 24px;
   padding: 1.2rem 1.25rem;
-  box-shadow: var(--neu-out);
+  box-shadow: 5px 5px 12px rgba(186, 157, 127, 0.3), -4px -4px 10px rgba(255, 255, 255, 0.72), inset 1px 1px 0 var(--soft-highlight);
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  min-height: 220px;
+  min-height: 0;
   cursor: pointer;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
@@ -260,7 +365,7 @@
 .sort-bucket.drag-over {
   border-color: var(--soft-orange);
   background: linear-gradient(145deg, #FFF8F0, #FBE4CE);
-  box-shadow: 10px 10px 24px rgba(212, 103, 43, 0.25), -7px -7px 18px rgba(255, 255, 255, 0.9);
+  box-shadow: 6px 6px 14px rgba(212, 103, 43, 0.16), -4px -4px 10px rgba(255, 255, 255, 0.76);
 }
 
 .sort-bucket.wrong {
@@ -309,10 +414,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  max-height: 270px;
   overflow-y: auto;
   padding-right: 0.2rem;
   flex: 1;
+  min-height: 0;
 }
 
 .sort-bucket-placeholder {
@@ -334,10 +439,29 @@
   font-weight: 700;
   line-height: 1.35;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
+  flex-shrink: 0;
   animation: fadeIn 0.22s ease;
   cursor: pointer;
+}
+
+.sort-placed-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.sort-placed-translation {
+  margin-top: 0.2rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(125, 103, 86, 0.28);
+  color: var(--soft-muted);
+  font-size: 0.93rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .sort-placed-item:hover {
@@ -345,7 +469,44 @@
 }
 
 .sort-placed-item .eca-icon {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
   color: var(--soft-success-text);
+}
+
+@media (max-width: 1100px) {
+  .sort-pool-box.is-full-pool {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .sort-pool-box.is-full-pool {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: 28vh;
+  }
+}
+
+:fullscreen .sort-workspace {
+  flex: 1;
+  min-height: 0;
+  gap: 0.65rem;
+  margin: 0.5rem auto 0;
+}
+
+:fullscreen .sort-buckets-grid {
+  flex: 1;
+  min-height: 0;
+}
+
+:fullscreen .main-content {
+  padding-top: 1rem;
+  padding-bottom: 0.75rem;
+}
+
+:fullscreen .activity-header {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 @keyframes sortShake {

@@ -5,16 +5,48 @@
 ((ECA) => {
   const DEFAULT_SORT_DATA = {
     Some: [
-      'Would you like [some] coffee?',
-      'Can I have [some] water, please?',
-      'There are [some] apples on the table.',
-      'She bought [some] new books yesterday.'
+      {
+        text: 'Would you like [some] coffee?',
+        hint: 'Use it when making a polite offer.',
+        translation: '¿Te gustaría un poco de café?'
+      },
+      {
+        text: 'Can I have [some] water, please?',
+        hint: 'Use it in a polite request.',
+        translation: '¿Me puede dar un poco de agua, por favor?'
+      },
+      {
+        text: 'There are [some] apples on the table.',
+        hint: 'This is an affirmative sentence.',
+        translation: 'Hay algunas manzanas sobre la mesa.'
+      },
+      {
+        text: 'She bought [some] new books yesterday.',
+        hint: 'This is an affirmative sentence.',
+        translation: 'Ella compró algunos libros nuevos ayer.'
+      }
     ],
     Any: [
-      'Are there [any] eggs in the fridge?',
-      "I don't have [any] time today.",
-      'Do you have [any] brothers or sisters?',
-      "We didn't see [any] birds in the park."
+      {
+        text: 'Are there [any] eggs in the fridge?',
+        hint: 'Use it in a general question.',
+        translation: '¿Hay huevos en el refrigerador?'
+      },
+      {
+        text: "I don't have [any] time today.",
+        hint: 'Look for the negative verb.',
+        translation: 'No tengo tiempo hoy.'
+      },
+      {
+        text: 'Do you have [any] brothers or sisters?',
+        hint: 'This is a question about whether something exists.',
+        translation: '¿Tienes hermanos o hermanas?'
+      },
+      {
+        text: "We didn't see [any] birds in the park.",
+        hint: 'Look for the negative verb.',
+        translation: 'No vimos pájaros en el parque.'
+      }
     ]
   };
 
@@ -31,11 +63,37 @@
   }
 
   function formatMaskedHTML(rawText) {
-    return escapeHTML(rawText).replace(/\[[^\]]+\]/g, '<span class="sort-gap">______</span>');
+    return escapeHTML(rawText).replace(/\[[^\]]+\]/g, '<span class="sort-gap">&nbsp;</span>');
   }
 
   function formatRevealedHTML(rawText) {
     return escapeHTML(rawText).replace(/\[([^\]]+)\]/g, '<strong class="sort-revealed-word">$1</strong>');
+  }
+
+  function formatGuidanceHTML(item, showTranslation = false) {
+    if (!item.hint && !item.translation) return '';
+    return `
+      <span class="sort-item-guidance">
+        ${item.hint ? `<span class="sort-item-hint">${ECA.icon('lightbulb', 16)}<span>${escapeHTML(item.hint)}</span></span>` : ''}
+        ${showTranslation && item.translation ? `<span class="sort-item-translation"><strong>Traducción:</strong> ${escapeHTML(item.translation)}</span>` : ''}
+      </span>
+    `;
+  }
+
+  function normalizeSortEntry(entry) {
+    if (typeof entry === 'string') {
+      const text = entry.trim();
+      return text ? { text, hint: '', translation: '' } : null;
+    }
+
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
+
+    const text = typeof entry.text === 'string' ? entry.text.trim() : '';
+    const hint = typeof entry.hint === 'string' ? entry.hint.trim() : '';
+    const translation = typeof entry.translation === 'string' ? entry.translation.trim() : '';
+    if (!text) return null;
+
+    return { text, hint, translation };
   }
 
   const SortItModule = {
@@ -46,9 +104,9 @@
     lessonKeys: ['sort_it', 'sortit'],
 
     rawGroups: { ...DEFAULT_SORT_DATA },
-    mode: 'pool', // 'pool' | 'single'
+    mode: 'single', // 'single' | 'pool'
     categories: [], // [{ name, total }]
-    poolItems: [], // [{ id, text, hasBlank, category }]
+    poolItems: [], // [{ id, text, hint, translation, hasBlank, category }]
     placedByCategory: {}, // { [category]: [{ id, text, hasBlank }] }
     selectedItemId: null,
     singleIndex: 0,
@@ -58,27 +116,43 @@
     schema: {
       title: 'Cargar Sort It! (Grupos en JSON)',
       template: `{
-  "Some": [
-    "Would you like [some] coffee?",
-    "There are [some] apples on the table."
+  "Category 1": [
+    {
+      "text": "Full English sentence here.",
+      "hint": "Pista breve en inglés",
+      "translation": "Traducción natural de la oración al español."
+    }
   ],
-  "Any": [
-    "Are there [any] eggs in the fridge?",
-    "I don't have [any] time today."
+  "Category 2": [
+    {
+      "text": "Full English sentence here.",
+      "hint": "Pista breve en inglés",
+      "translation": "Traducción natural de la oración al español."
+    }
   ]
 }`,
       makePrompt: (topic) => `Genera un JSON para una actividad de clasificación en inglés sobre: "${topic || 'Some vs Any'}".
-Usa únicamente un objeto donde cada clave sea el nombre de la categoría (2 o más grupos) y su valor sea un arreglo con 4 a 6 palabras, expresiones u oraciones en inglés.
-IMPORTANTE: Si la oración incluye la palabra clave de la categoría (ej. some/any, in/on/at, make/do), enciérrala entre corchetes [ ] para que quede oculta como "______" antes de clasificarla (ej. "Would you like [some] coffee?"). Si es vocabulario o expresión libre sin palabra clave que ocultar, escríbela normal sin corchetes.
+Usa únicamente un objeto donde cada clave sea el nombre de una categoría (2 o más categorías) y su valor sea un arreglo de 4 a 6 elementos.
+Cada elemento debe ser un objeto con estas propiedades:
+- "text": oración completa en inglés. Si hay una palabra clave que el estudiante debe identificar, enciérrala entre corchetes [ ] (ej. "Would you like [some] coffee?").
+- "hint": pista breve en inglés que guíe la respuesta sin decirla directamente.
+- "translation": traducción natural de la oración al español.
+Si no hay una palabra que ocultar, escribe la oración sin corchetes.
 Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
 {
-  "Categoría 1": [
-    "Expresión o frase 1",
-    "Expresión o frase 2"
+  "Some": [
+    {
+      "text": "Full English sentence with [some] here.",
+      "hint": "Brief hint in English",
+      "translation": "Traducción natural de la oración al español."
+    }
   ],
-  "Categoría 2": [
-    "Expresión o frase 3",
-    "Expresión o frase 4"
+  "Any": [
+    {
+      "text": "Full English sentence with [any] here.",
+      "hint": "Brief hint in English",
+      "translation": "Traducción natural de la oración al español."
+    }
   ]
 }`
     },
@@ -91,13 +165,13 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
           </div>
           <div class="activity-toolbar">
             <div class="mode-switch" id="sortModeSwitch" role="group" aria-label="Vista del banco">
-              <button type="button" class="mode-switch-btn active" data-mode="pool">
-                ${ECA.icon('layout-grid', 14)}
-                <span>Pozo completo</span>
-              </button>
-              <button type="button" class="mode-switch-btn" data-mode="single">
+              <button type="button" class="mode-switch-btn active" data-mode="single">
                 ${ECA.icon('square-stack', 14)}
                 <span>Uno por uno</span>
+              </button>
+              <button type="button" class="mode-switch-btn" data-mode="pool">
+                ${ECA.icon('layout-grid', 14)}
+                <span>Pozo completo</span>
               </button>
             </div>
             <span class="counter-badge" id="sortCounter">0 / 8</span>
@@ -172,14 +246,14 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
       let itemSeq = 0;
       Object.entries(this.rawGroups).forEach(([groupName, entries]) => {
         if (!Array.isArray(entries)) return;
-        const cleanEntries = entries.map(t => String(t).trim()).filter(Boolean);
+        const cleanEntries = entries.map(normalizeSortEntry).filter(Boolean);
         this.categories.push({ name: groupName, total: cleanEntries.length });
         this.placedByCategory[groupName] = [];
-        cleanEntries.forEach(text => {
+        cleanEntries.forEach(entry => {
           this.poolItems.push({
             id: `sort_item_${itemSeq++}`,
-            text,
-            hasBlank: hasBracketBlank(text),
+            ...entry,
+            hasBlank: hasBracketBlank(entry.text),
             category: groupName
           });
         });
@@ -214,7 +288,8 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
     renderPool() {
       const isSingle = this.mode === 'single';
       this.poolLabel.textContent = isSingle ? 'Expresión actual' : 'Banco general';
-      this.poolBox.style.display = isSingle ? 'none' : 'flex';
+      this.poolBox.classList.toggle('is-full-pool', !isSingle);
+      this.poolBox.style.display = isSingle ? 'none' : '';
       this.singleStage.style.display = isSingle ? 'flex' : 'none';
 
       if (this.poolItems.length === 0) {
@@ -240,7 +315,10 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
         pill.type = 'button';
         pill.className = `sort-item-pill${this.selectedItemId === item.id ? ' selected' : ''}`;
         pill.dataset.itemId = item.id;
-        pill.innerHTML = formatMaskedHTML(item.text);
+        pill.innerHTML = `
+          <span>${formatMaskedHTML(item.text)}</span>
+          ${this.selectedItemId === item.id ? formatGuidanceHTML(item) : ''}
+        `;
         pill.draggable = true;
 
         pill.addEventListener('click', () => {
@@ -288,6 +366,7 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
           <div class="sort-single-content">
             <span class="sort-single-index">Por clasificar · ${this.singleIndex + 1} de ${this.poolItems.length}</span>
             <div class="sort-single-text">${formatMaskedHTML(item.text)}</div>
+            ${formatGuidanceHTML(item)}
           </div>
           <button type="button" class="sort-single-audio" id="sortSingleAudio"
             title="${audioDisabled ? 'Disponible al clasificar la expresión' : 'Escuchar pronunciación'}"
@@ -366,7 +445,13 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
             const row = document.createElement('div');
             row.className = 'sort-placed-item';
             row.title = 'Clic para escuchar frase completa';
-            row.innerHTML = `${ECA.icon('check', 15)}<span>${formatRevealedHTML(entry.text)}</span>`;
+            row.innerHTML = `
+              ${ECA.icon('check', 15)}
+              <span class="sort-placed-content">
+                <span>${formatRevealedHTML(entry.text)}</span>
+                ${entry.translation ? `<span class="sort-placed-translation">${escapeHTML(entry.translation)}</span>` : ''}
+              </span>
+            `;
             row.addEventListener('click', (e) => {
               e.stopPropagation();
               ECA.speak(entry.text);
@@ -474,9 +559,16 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente este formato:
       }
 
       const nextGroups = {};
-      validGroups.forEach(([key, arr]) => {
-        nextGroups[key] = arr;
-      });
+      for (const [key, entries] of validGroups) {
+        const normalizedEntries = entries.map(normalizeSortEntry);
+        if (normalizedEntries.some((entry, index) => (
+          !entry || (typeof entries[index] !== 'string' && (!entry.hint || !entry.translation))
+        ))) {
+          ECA.showToast('Cada elemento debe ser una cadena del formato anterior o un objeto con text, hint y translation.');
+          return;
+        }
+        nextGroups[key] = normalizedEntries;
+      }
 
       this.rawGroups = nextGroups;
       this.setup();

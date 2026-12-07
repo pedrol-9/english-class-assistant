@@ -14,8 +14,20 @@
   "fill_blanks": [ { "title": "Some vs Any", "sentence": "Are there [any] eggs?", "translation": "No sabes si quedan huevos." } ],
   "columns": [ { "left": "Turn on", "right": "Encender" } ],
   "sort_it": {
-    "Some": [ "Would you like [some] coffee?" ],
-    "Any": [ "Are there [any] eggs in the fridge?" ]
+    "Category 1": [
+      {
+        "text": "Full English sentence here.",
+        "hint": "Pista breve en inglés",
+        "translation": "Traducción natural de la oración al español."
+      }
+    ],
+    "Category 2": [
+      {
+        "text": "Full English sentence here.",
+        "hint": "Pista breve en inglés",
+        "translation": "Traducción natural de la oración al español."
+      }
+    ]
   },
   "dialogue": {
     "title": "At the Café",
@@ -37,6 +49,7 @@ Responde ÚNICAMENTE con el JSON válido.`
   if (activities.length > 0) {
     ECA.setCurrentTab(activities[0].id);
     document.body.classList.toggle('soft-ui-pilot', Boolean(activities[0].softUi));
+    document.body.classList.toggle('sort-viewport-layout', activities[0].id === 'sortit');
   }
 
   activities.forEach((act, idx) => {
@@ -69,6 +82,7 @@ Responde ÚNICAMENTE con el JSON válido.`
     ECA.setCurrentTab(tabId);
     const activeAct = ECA.getActivity(tabId);
     document.body.classList.toggle('soft-ui-pilot', Boolean(activeAct && activeAct.softUi));
+    document.body.classList.toggle('sort-viewport-layout', tabId === 'sortit');
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.tab === tabId);
@@ -84,11 +98,16 @@ Responde ÚNICAMENTE con el JSON válido.`
 
   // --- LOADER MODAL CONTROLLER ---
   let activeModalTarget = null;
+  let loadedFileContent = '';
+  let dragEnterCount = 0;
   const modal = document.getElementById('loaderModal');
   const modalTitle = document.getElementById('modalTitle');
-  const modalTextarea = document.getElementById('modalTextarea');
   const modalFileInput = document.getElementById('modalFileInput');
   const fileDropZone = document.getElementById('fileDropZone');
+  const fileDropIcon = document.getElementById('fileDropIcon');
+  const fileDropTitle = document.getElementById('fileDropTitle');
+  const fileDropHint = document.getElementById('fileDropHint');
+  const modalApplyBtn = document.getElementById('modalApplyBtn');
   const modalTemplatePreview = document.getElementById('modalTemplatePreview');
   const modalPromptPreview = document.getElementById('modalPromptPreview');
   const promptTopicInput = document.getElementById('promptTopicInput');
@@ -142,7 +161,7 @@ Responde ÚNICAMENTE con el JSON válido.`
 
   function openModalFor(target) {
     activeModalTarget = target;
-    modalTextarea.value = '';
+    resetFileDropZone();
     promptTopicInput.value = '';
 
     renderModalModeSelector(target);
@@ -162,6 +181,19 @@ Responde ÚNICAMENTE con el JSON válido.`
     modal.style.display = 'none';
   }
 
+  function resetFileDropZone() {
+    loadedFileContent = '';
+    dragEnterCount = 0;
+    modalFileInput.value = '';
+    modalApplyBtn.disabled = true;
+    fileDropZone.classList.remove('drag-over', 'has-file');
+    fileDropIcon.innerHTML = ECA.icon('folder-up', 42);
+    fileDropTitle.textContent = 'Arrastra un archivo .json o .txt aquí, o haz clic para buscar';
+    fileDropHint.textContent = 'Formatos admitidos: .json, .txt';
+  }
+
+  resetFileDropZone();
+
   function switchModalTab(tabId) {
     document.querySelectorAll('.modal-tab-btn').forEach(b => {
       b.classList.toggle('active', b.dataset.modaltab === tabId);
@@ -171,14 +203,33 @@ Responde ÚNICAMENTE con el JSON válido.`
     });
   }
 
-  fileDropZone.addEventListener('click', () => modalFileInput.click());
-  fileDropZone.addEventListener('dragover', (e) => {
+  fileDropZone.addEventListener('click', (e) => {
+    if (e.target !== modalFileInput) modalFileInput.click();
+  });
+  fileDropZone.addEventListener('keydown', (e) => {
+    if (e.target === fileDropZone && ['Enter', ' '].includes(e.key)) {
+      e.preventDefault();
+      modalFileInput.click();
+    }
+  });
+  fileDropZone.addEventListener('dragenter', (e) => {
     e.preventDefault();
+    dragEnterCount++;
     fileDropZone.classList.add('drag-over');
   });
-  fileDropZone.addEventListener('dragleave', () => fileDropZone.classList.remove('drag-over'));
+  fileDropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+    fileDropZone.classList.add('drag-over');
+  });
+  fileDropZone.addEventListener('dragleave', (e) => {
+    e.preventDefault();
+    dragEnterCount = Math.max(0, dragEnterCount - 1);
+    if (dragEnterCount === 0) fileDropZone.classList.remove('drag-over');
+  });
   fileDropZone.addEventListener('drop', (e) => {
     e.preventDefault();
+    dragEnterCount = 0;
     fileDropZone.classList.remove('drag-over');
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       readFile(e.dataTransfer.files[0]);
@@ -189,13 +240,49 @@ Responde ÚNICAMENTE con el JSON válido.`
     if (e.target.files && e.target.files[0]) {
       readFile(e.target.files[0]);
     }
+    e.target.value = '';
   });
 
   function readFile(file) {
+    if (!/\.(json|txt)$/i.test(file.name)) {
+      loadedFileContent = '';
+      modalApplyBtn.disabled = true;
+      fileDropZone.classList.remove('has-file');
+      fileDropIcon.innerHTML = ECA.icon('folder-up', 42);
+      fileDropTitle.textContent = 'Formato de archivo no admitido.';
+      fileDropHint.textContent = 'Selecciona un archivo .json o .txt.';
+      ECA.showToast('Selecciona un archivo .json o .txt.');
+      return;
+    }
+
+    loadedFileContent = '';
+    modalApplyBtn.disabled = true;
+    fileDropZone.classList.remove('has-file');
+    fileDropIcon.innerHTML = ECA.icon('folder-up', 42);
+    fileDropTitle.textContent = `Leyendo ${file.name}...`;
+    fileDropHint.textContent = 'Espera un momento.';
+
     const reader = new FileReader();
-    reader.onload = (e) => {
-      modalTextarea.value = e.target.result;
-      ECA.showToast(`Archivo "${file.name}" cargado en el área de texto.`);
+    reader.onload = () => {
+      if (typeof reader.result !== 'string' || !reader.result.trim()) {
+        fileDropTitle.textContent = 'El archivo está vacío o no se pudo leer.';
+        fileDropHint.textContent = 'Selecciona otro archivo .json o .txt.';
+        ECA.showToast('El archivo está vacío o no contiene texto legible.');
+        return;
+      }
+
+      loadedFileContent = reader.result;
+      modalApplyBtn.disabled = false;
+      fileDropZone.classList.add('has-file');
+      fileDropIcon.innerHTML = ECA.icon('check', 42);
+      fileDropTitle.textContent = file.name;
+      fileDropHint.textContent = 'Archivo listo. Pulsa "Aplicar al ejercicio" para continuar.';
+      ECA.showToast(`Archivo "${file.name}" listo para cargar.`);
+    };
+    reader.onerror = () => {
+      fileDropTitle.textContent = 'No se pudo leer el archivo.';
+      fileDropHint.textContent = 'Intenta seleccionarlo de nuevo.';
+      ECA.showToast(`No se pudo leer el archivo "${file.name}".`);
     };
     reader.readAsText(file);
   }
@@ -207,20 +294,28 @@ Responde ÚNICAMENTE con el JSON válido.`
     btn.addEventListener('click', () => switchModalTab(btn.dataset.modaltab));
   });
 
-  document.getElementById('btnCopyTemplate').addEventListener('click', () => {
-    navigator.clipboard.writeText(modalTemplatePreview.textContent);
-    ECA.showToast('📋 Plantilla copiada al portapapeles.');
+  document.getElementById('btnCopyTemplate').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(modalTemplatePreview.textContent);
+      ECA.showToast('Formato JSON copiado.');
+    } catch {
+      ECA.showToast('No se pudo copiar. Revisa los permisos del portapapeles del navegador.');
+    }
   });
 
-  document.getElementById('btnCopyPrompt').addEventListener('click', () => {
-    navigator.clipboard.writeText(modalPromptPreview.textContent);
-    ECA.showToast('📋 Prompt para ChatGPT/Gemini copiado al portapapeles.');
+  document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(modalPromptPreview.textContent);
+      ECA.showToast('Prompt copiado.');
+    } catch {
+      ECA.showToast('No se pudo copiar. Revisa los permisos del portapapeles del navegador.');
+    }
   });
 
-  document.getElementById('modalApplyBtn').addEventListener('click', () => {
-    const rawContent = modalTextarea.value.trim();
+  modalApplyBtn.addEventListener('click', () => {
+    const rawContent = loadedFileContent.trim();
     if (!rawContent) {
-      ECA.showToast('Por favor pega texto o carga un archivo primero.');
+      ECA.showToast('Selecciona o arrastra un archivo antes de continuar.');
       return;
     }
 

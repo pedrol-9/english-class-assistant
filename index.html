@@ -68,11 +68,11 @@
           <button class="modal-close-btn" id="modalCloseBtn">✕</button>
         </div>
 
-        <div class="modal-tabs">
-          <button class="modal-tab-btn active" data-modaltab="input">1. Cargar Archivo o Pegar</button>
-          <button class="modal-tab-btn" data-modaltab="template">2. Ver Formato de Ejemplo</button>
-          <button class="modal-tab-btn" data-modaltab="prompt">3. 🤖 Copiar Prompt para IA</button>
-        </div>
+        <nav class="modal-tabs" aria-label="Opciones de carga">
+          <button type="button" class="modal-tab-btn active" data-modaltab="input">Cargar archivo</button>
+          <button type="button" class="modal-tab-btn" data-modaltab="template">Formato JSON</button>
+          <button type="button" class="modal-tab-btn" data-modaltab="prompt">Copiar prompt</button>
+        </nav>
 
         <div class="modal-mode-bar" id="modalModeBar" style="display:none;">
           <span class="modal-mode-label" id="modalModeLabel">Formato</span>
@@ -80,23 +80,19 @@
         </div>
 
         <div class="modal-body">
-          <div class="modal-pane active" id="pane-input">
-            <div class="file-drop-area" id="fileDropZone">
-              <span class="drop-icon">📁</span>
-              <p>Arrastra un archivo <strong>.json</strong> o <strong>.txt</strong> aquí, o haz clic para buscar</p>
+          <div class="modal-pane file-pane active" id="pane-input">
+            <div class="file-drop-area" id="fileDropZone" role="button" tabindex="0" aria-label="Seleccionar o soltar un archivo">
+              <span class="drop-icon" id="fileDropIcon"></span>
+              <p id="fileDropTitle" aria-live="polite">Arrastra un archivo .json o .txt aquí, o haz clic para buscar</p>
+              <p class="file-drop-hint" id="fileDropHint" aria-live="polite">Formatos admitidos: .json, .txt</p>
               <input type="file" id="modalFileInput" accept=".json,.txt" style="display:none;">
             </div>
-
-            <div class="divider-text"><span>O PEGA EL TEXTO / JSON DIRECTAMENTE AQUÍ</span></div>
-
-            <textarea id="modalTextarea" class="code-textarea"
-              placeholder="Pega aquí tu contenido JSON o texto plano..."></textarea>
           </div>
 
           <div class="modal-pane" id="pane-template">
             <p class="pane-help-text">Puedes usar este ejemplo como plantilla para armar tus propios ejercicios:</p>
             <pre class="code-preview" id="modalTemplatePreview"></pre>
-            <button class="tool-btn copy-btn" id="btnCopyTemplate">📋 Copiar Plantilla</button>
+            <button type="button" class="tool-btn copy-btn" id="btnCopyTemplate">Copiar formato</button>
           </div>
 
           <div class="modal-pane" id="pane-prompt">
@@ -108,7 +104,7 @@
                 placeholder="Ej: Past Simple, Vacaciones, Phrasal verbs con 'Get'...">
             </div>
             <pre class="code-preview prompt-box" id="modalPromptPreview"></pre>
-            <button class="btn-check-main copy-btn" id="btnCopyPrompt">📋 Copiar Prompt Listo para IA</button>
+            <button type="button" class="tool-btn copy-btn" id="btnCopyPrompt">Copiar prompt</button>
           </div>
         </div>
 

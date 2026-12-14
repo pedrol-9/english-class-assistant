@@ -1,30 +1,35 @@
 [
   {
     "word": "Astonished",
+    "category": "Adjective",
     "meaning": "Muy sorprendido o asombrado",
     "example": "She was astonished by the unexpected news.",
     "example_translate": "Ella estaba asombrada por la noticia inesperada."
   },
   {
     "word": "Reluctant",
+    "category": "Adjective",
     "meaning": "Renuente o indeciso",
     "example": "He was reluctant to commit to the plan.",
     "example_translate": "Él estaba renuente a comprometerse con el plan."
   },
   {
     "word": "Overwhelmed",
+    "category": "Adjective",
     "meaning": "Abrumado / Con demasiadas cosas encima",
     "example": "They felt overwhelmed by all the homework.",
     "example_translate": "Ellos se sentían abrumados por tanta tarea."
   },
   {
     "word": "Effortless",
+    "category": "Adjective",
     "meaning": "Sin esfuerzo / Fluido y natural",
     "example": "Her performance seemed completely effortless.",
     "example_translate": "Su actuación parecía completamente fluida y sin esfuerzo."
   },
   {
     "word": "Cautious",
+    "category": "Adjective",
     "meaning": "Prudente / Cuidadoso",
     "example": "Be cautious when driving in the heavy rain.",
     "example_translate": "Sé prudente al conducir bajo la lluvia fuerte."

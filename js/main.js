@@ -8,7 +8,7 @@
     title: 'Cargar Clase Completa (Paquete con todas las actividades)',
     template: `{
   "lesson_title": "Class 1: Daily Life and Travel",
-  "flashcards": [ { "word": "Astonished", "meaning": "Asombrado", "example": "She was astonished." } ],
+  "flashcards": [ { "word": "Astonished", "category": "Adjective", "meaning": "Asombrado", "example": "She was astonished." } ],
   "memorama": [ { "pair_a": "Piece of cake", "pair_b": "Muy fácil" } ],
   "unscramble": [ { "sentence": "I have lived here for five years.", "hint": "Present Perfect", "translation": "He vivido aquí durante cinco años." } ],
   "fill_blanks": [ { "title": "Some vs Any", "sentence": "Are there [any] eggs?", "translation": "No sabes si quedan huevos." } ],

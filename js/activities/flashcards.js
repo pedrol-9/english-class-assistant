@@ -6,30 +6,35 @@
   const DEFAULT_FLASHCARDS = [
     {
       word: 'Astonished',
+      category: 'Adjective',
       meaning: 'Muy sorprendido o asombrado',
       example: 'She was astonished by the unexpected news.',
       example_translate: 'Ella estaba asombrada por la noticia inesperada.'
     },
     {
       word: 'Reluctant',
+      category: 'Adjective',
       meaning: 'Renuente o indeciso',
       example: 'He was reluctant to commit to the plan.',
       example_translate: 'Él estaba renuente a comprometerse con el plan.'
     },
     {
       word: 'Overwhelmed',
+      category: 'Adjective',
       meaning: 'Abrumado / Con demasiadas cosas',
       example: 'They felt overwhelmed by all the homework.',
       example_translate: 'Ellos se sentían abrumados por tanta tarea.'
     },
     {
       word: 'Effortless',
+      category: 'Adjective',
       meaning: 'Sin esfuerzo / Fluido y fácil',
       example: 'Her performance seemed completely effortless.',
       example_translate: 'Su actuación parecía completamente fluida y sin esfuerzo.'
     },
     {
       word: 'Cautious',
+      category: 'Adjective',
       meaning: 'Prudente / Cuidadoso',
       example: 'Be cautious when driving in the heavy rain.',
       example_translate: 'Sé prudente al conducir bajo la lluvia fuerte.'
@@ -52,22 +57,25 @@
       template: `[
   {
     "word": "Astonished",
+    "category": "Adjective",
     "meaning": "Muy sorprendido o asombrado",
     "example": "She was astonished by the news.",
     "example_translate": "Ella estaba asombrada por la noticia."
   },
   {
     "word": "Reluctant",
+    "category": "Adjective",
     "meaning": "Renuente o indeciso",
     "example": "He was reluctant to join.",
     "example_translate": "Él estaba renuente a unirse."
   }
 ]`,
       makePrompt: (topic) => `Genera un JSON con 8 tarjetas de vocabulario en inglés sobre el tema: "${topic || 'adjetivos avanzados en inglés'}". 
-Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional, usando esta estructura exacta (incluye el significado en español y la traducción del ejemplo):
+Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional, usando esta estructura exacta (incluye la categoría gramatical o temática, el significado en español y la traducción del ejemplo):
 [
   {
     "word": "English Word",
+    "category": "Adjective / Noun / Verb / Phrasal Verb",
     "meaning": "Significado en español",
     "example": "Example sentence in English.",
     "example_translate": "Traducción de la oración de ejemplo en español."
@@ -231,8 +239,9 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
       const item = this.data[this.currentIndex];
 
       if (this.categoryBadge) {
-        if (item.category) {
-          this.categoryBadge.textContent = item.category;
+        const category = String(item.category || item.categoria || item.categoría || '').trim();
+        if (category) {
+          this.categoryBadge.textContent = category;
           this.categoryBadge.style.display = 'inline-flex';
         } else {
           this.categoryBadge.textContent = '';

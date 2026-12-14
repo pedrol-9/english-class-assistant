@@ -101,6 +101,7 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
         <div class="flashcard-scene">
           <div class="flashcard-wrapper" id="flashcardElement" tabindex="0">
             <div class="card-face card-front">
+              <span class="card-category-badge" id="fcCategoryBadge" style="display:none;"></span>
               <div class="card-tag">English Word</div>
               <div class="card-main-text" id="fcFrontWord">Astonished</div>
               <button class="speak-btn-card" id="fcCardSpeak" title="Escuchar pronunciación" aria-label="Escuchar pronunciación">
@@ -141,6 +142,7 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
     },
 
     init() {
+      this.categoryBadge = document.getElementById('fcCategoryBadge');
       this.cardWrapper = document.getElementById('flashcardElement');
       this.frontWord = document.getElementById('fcFrontWord');
       this.backMeaning = document.getElementById('fcBackMeaning');
@@ -222,9 +224,22 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
         this.backExampleTrans.textContent = '';
         this.backExampleTrans.style.display = 'none';
         this.counter.textContent = '0 / 0';
+        if (this.categoryBadge) this.categoryBadge.style.display = 'none';
         return;
       }
+
       const item = this.data[this.currentIndex];
+
+      if (this.categoryBadge) {
+        if (item.category) {
+          this.categoryBadge.textContent = item.category;
+          this.categoryBadge.style.display = 'inline-flex';
+        } else {
+          this.categoryBadge.textContent = '';
+          this.categoryBadge.style.display = 'none';
+        }
+      }
+
       this.frontWord.textContent = item.word || item.front || '';
       this.backMeaning.textContent = item.meaning || item.back || item.translation || '';
       this.backExample.textContent = item.example ? `"${item.example}"` : '';

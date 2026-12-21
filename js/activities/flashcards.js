@@ -51,6 +51,8 @@
     data: [...DEFAULT_FLASHCARDS],
     currentIndex: 0,
     isFlipped: false,
+    isFlippingBack: false,
+    backUpdateTimer: null,
 
     schema: {
       title: 'Cargar Tarjetas Giratorias (Flashcards)',
@@ -188,32 +190,56 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
     },
 
     toggleFlip() {
+      if (this.backUpdateTimer) {
+        clearTimeout(this.backUpdateTimer);
+        this.backUpdateTimer = null;
+      }
+      this.isFlippingBack = false;
       this.isFlipped = !this.isFlipped;
+      if (this.isFlipped) {
+        this.renderBack();
+      }
       this.cardWrapper.classList.toggle('is-flipped', this.isFlipped);
     },
 
-    next() {
+    navigateTo(index) {
       if (this.data.length === 0) return;
-      this.currentIndex = (this.currentIndex + 1) % this.data.length;
+      const deferBack = this.isFlipped || this.isFlippingBack;
+      if (this.backUpdateTimer) {
+        clearTimeout(this.backUpdateTimer);
+        this.backUpdateTimer = null;
+      }
+
+      this.currentIndex = (index + this.data.length) % this.data.length;
       this.isFlipped = false;
       this.cardWrapper.classList.remove('is-flipped');
-      this.render();
+
+      if (deferBack) {
+        this.isFlippingBack = true;
+        this.renderFront();
+        this.backUpdateTimer = setTimeout(() => {
+          this.backUpdateTimer = null;
+          this.isFlippingBack = false;
+          if (!this.isFlipped) {
+            this.renderBack();
+          }
+        }, 600);
+      } else {
+        this.render();
+      }
+    },
+
+    next() {
+      this.navigateTo(this.currentIndex + 1);
     },
 
     prev() {
-      if (this.data.length === 0) return;
-      this.currentIndex = (this.currentIndex - 1 + this.data.length) % this.data.length;
-      this.isFlipped = false;
-      this.cardWrapper.classList.remove('is-flipped');
-      this.render();
+      this.navigateTo(this.currentIndex - 1);
     },
 
     shuffle() {
       this.data.sort(() => Math.random() - 0.5);
-      this.currentIndex = 0;
-      this.isFlipped = false;
-      this.cardWrapper.classList.remove('is-flipped');
-      this.render();
+      this.navigateTo(0);
       ECA.showToast('Tarjetas barajadas.');
     },
 
@@ -224,13 +250,9 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
       }
     },
 
-    render() {
+    renderFront() {
       if (!this.data || this.data.length === 0) {
         this.frontWord.textContent = 'No hay tarjetas cargadas';
-        this.backMeaning.textContent = 'Carga un archivo o usa la plantilla.';
-        this.backExample.textContent = '';
-        this.backExampleTrans.textContent = '';
-        this.backExampleTrans.style.display = 'none';
         this.counter.textContent = '0 / 0';
         if (this.categoryBadge) this.categoryBadge.style.display = 'none';
         return;
@@ -250,19 +272,33 @@ Responde ÚNICAMENTE con el bloque de código JSON válido, sin texto adicional,
       }
 
       this.frontWord.textContent = item.word || item.front || '';
+      this.counter.textContent = `${this.currentIndex + 1} / ${this.data.length}`;
+    },
+
+    renderBack() {
+      if (!this.data || this.data.length === 0) {
+        this.backMeaning.textContent = 'Carga un archivo o usa la plantilla.';
+        this.backExample.textContent = '';
+        this.backExampleTrans.textContent = '';
+        this.backExampleTrans.style.display = 'none';
+        return;
+      }
+
+      const item = this.data[this.currentIndex];
       this.backMeaning.textContent = item.meaning || item.back || item.translation || '';
       this.backExample.textContent = item.example ? `"${item.example}"` : '';
       this.updateExampleTransView();
-      this.counter.textContent = `${this.currentIndex + 1} / ${this.data.length}`;
+    },
+
+    render() {
+      this.renderFront();
+      this.renderBack();
     },
 
     loadData(newData) {
       if (Array.isArray(newData) && newData.length > 0) {
         this.data = newData;
-        this.currentIndex = 0;
-        this.isFlipped = false;
-        this.cardWrapper.classList.remove('is-flipped');
-        this.render();
+        this.navigateTo(0);
         ECA.showToast(`Se cargaron ${newData.length} tarjetas con éxito.`);
       }
     },

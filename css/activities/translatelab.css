@@ -23,6 +23,10 @@
   transition: border-color 0.2s ease;
 }
 
+.tlab-card[hidden] {
+  display: none;
+}
+
 .tlab-card.is-correct {
   border-color: var(--soft-success-border);
 }

@@ -1,0 +1,291 @@
+/* ============================================================
+   8. TRANSLATE LAB COMPONENT (SOFT UI)
+   ============================================================ */
+
+.tlab-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 880px;
+  width: 100%;
+  margin: 0.75rem auto 0.25rem;
+}
+
+.tlab-card {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+  border: 1px solid var(--soft-hairline);
+  border-radius: 24px;
+  padding: 2rem 2.2rem;
+  box-shadow: var(--neu-out);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  transition: border-color 0.2s ease;
+}
+
+.tlab-card.is-correct {
+  border-color: var(--soft-success-border);
+}
+
+.tlab-card.is-wrong {
+  border-color: var(--soft-error-border);
+}
+
+.tlab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tlab-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-full);
+  background: var(--soft-bg);
+  border: 1px solid var(--soft-hairline);
+  box-shadow: var(--neu-sm);
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--soft-subtle);
+  letter-spacing: 0.02em;
+}
+
+.tlab-prompt-es {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--soft-text);
+  margin: 0.15rem 0;
+}
+
+.tlab-hint-box {
+  background-color: var(--soft-orange-soft);
+  border: 1px solid rgba(232, 122, 61, 0.28);
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--radius-full);
+  color: var(--soft-orange-hover);
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  box-shadow: var(--neu-sm);
+  animation: fadeIn 0.2s ease;
+}
+
+.tlab-hint-box[hidden] {
+  display: none;
+}
+
+.tlab-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tlab-input-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--soft-subtle);
+}
+
+.tlab-textarea {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 0.95rem 1.15rem;
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--soft-text);
+  background-color: var(--soft-bg);
+  border: 1.5px solid rgba(176, 145, 116, 0.45);
+  border-radius: 16px;
+  box-shadow: var(--neu-in);
+  transition: var(--transition);
+}
+
+.tlab-textarea::placeholder {
+  color: var(--soft-subtle);
+  opacity: 0.78;
+}
+
+.tlab-textarea:focus {
+  outline: none;
+  border-color: var(--soft-orange);
+  background-color: #FFFBF6;
+  box-shadow: var(--neu-in), 0 0 0 3px rgba(232, 122, 61, 0.18);
+}
+
+.tlab-textarea.correct {
+  border-color: var(--soft-success-border);
+  background-color: var(--soft-success-bg);
+  color: var(--soft-success-text);
+  box-shadow: none;
+}
+
+.tlab-textarea.wrong {
+  border-color: var(--soft-error-border);
+  background-color: var(--soft-error-bg);
+  color: var(--soft-error-text);
+  box-shadow: none;
+}
+
+.tlab-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.95rem 1.15rem;
+  border-radius: 16px;
+  animation: fadeIn 0.22s ease;
+}
+
+.tlab-feedback[hidden] {
+  display: none;
+}
+
+.tlab-feedback.is-correct {
+  background-color: rgba(227, 244, 235, 0.8);
+  border: 1px solid rgba(93, 184, 138, 0.45);
+  color: var(--soft-success-text);
+}
+
+.tlab-feedback.is-wrong {
+  background-color: rgba(253, 236, 234, 0.85);
+  border: 1px solid rgba(229, 115, 115, 0.45);
+  color: var(--soft-error-text);
+}
+
+.tlab-feedback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tlab-feedback-status {
+  font-weight: 800;
+  font-size: 0.98rem;
+}
+
+.tlab-model-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tlab-model-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tlab-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.tlab-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tlab-actions .btn-check-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+/* Summary view */
+.tlab-summary {
+  background: linear-gradient(145deg, #FCF8F2, #F3E8DB);
+  border: 1px solid var(--soft-hairline);
+  border-radius: 24px;
+  padding: 2rem 2.2rem;
+  box-shadow: var(--neu-out);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  text-align: center;
+}
+
+.tlab-summary[hidden] {
+  display: none;
+}
+
+.tlab-summary-score {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--soft-orange);
+}
+
+.tlab-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.tlab-summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.72rem 1rem;
+  border-radius: 14px;
+  background: var(--soft-bg);
+  border: 1px solid var(--soft-hairline);
+  font-size: 0.92rem;
+}
+
+.tlab-summary-item.ok {
+  border-color: rgba(93, 184, 138, 0.45);
+}
+
+.tlab-summary-item.fail {
+  border-color: rgba(229, 115, 115, 0.45);
+}
+
+.tlab-summary-badge {
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.tlab-summary-item.ok .tlab-summary-badge {
+  color: var(--soft-success-text);
+}
+
+.tlab-summary-item.fail .tlab-summary-badge {
+  color: var(--soft-error-text);
+}
+
+@media (max-width: 680px) {
+  .tlab-card,
+  .tlab-summary {
+    padding: 1.4rem;
+  }
+  .tlab-prompt-es {
+    font-size: 1.25rem;
+  }
+  .tlab-actions {
+    justify-content: center;
+  }
+}

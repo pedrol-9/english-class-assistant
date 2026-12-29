@@ -34,10 +34,18 @@
     "scenario": "Ordering coffee",
     "roles": { "A": "Barista", "B": "Customer" },
     "turns": [ { "speaker": "A", "english": "What can I get you?", "spanish": "¿Qué le sirvo?" } ]
-  }
+  },
+  "translate_lab": [
+    {
+      "verb": "BE",
+      "spanish": "El pollo estuvo muy desabrido sin especias.",
+      "answers": [ "The chicken was too plain without spices." ],
+      "hint": "be (was/were) + plain"
+    }
+  ]
 }`,
     makePrompt: (topic) => `Genera un paquete de clase completo en JSON para una clase de inglés de 45 minutos sobre: "${topic || 'Viajes y Aeropuertos'}".
-Debe incluir las 7 actividades: flashcards, memorama, unscramble, fill_blanks, columns, sort_it y dialogue.
+Debe incluir las actividades: flashcards, memorama, unscramble, fill_blanks, columns, sort_it, dialogue y translate_lab.
 Responde ÚNICAMENTE con el JSON válido.`
   };
 

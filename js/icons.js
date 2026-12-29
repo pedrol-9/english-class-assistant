@@ -188,7 +188,15 @@
       '<path d="M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"></path>' +
       '<path d="M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2"></path>' +
       '<rect class="eca-duotone-fill" width="8" height="8" x="14" y="14" rx="2"></rect>' +
-      '<rect width="8" height="8" x="14" y="14" rx="2"></rect>'
+      '<rect width="8" height="8" x="14" y="14" rx="2"></rect>',
+
+    languages:
+      '<path class="eca-duotone-fill" d="m5 8 6 6"></path>' +
+      '<path d="m4 14 6-6 2-3"></path>' +
+      '<path d="M2 5h12"></path>' +
+      '<path d="M7 2h1"></path>' +
+      '<path d="m22 22-5-10-5 10"></path>' +
+      '<path d="M14 18h6"></path>'
   };
 
   function icon(name, size = 18, extraClass = '') {

@@ -540,11 +540,57 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente estas claves:
     },
 
     loadData(newData) {
-      if (Array.isArray(newData) && newData.length > 0) {
-        this.items = newData;
-        this.restart();
-        ECA.showToast(`Se cargaron ${newData.length} frases para Translate Lab.`);
+      let list = newData;
+      if (list && !Array.isArray(list) && typeof list === 'object') {
+        const wrapperKey = ['translate_lab', 'translatelab', 'items', 'sentences', 'phrases', 'data']
+          .find((k) => Array.isArray(list[k]));
+        if (wrapperKey) {
+          list = list[wrapperKey];
+        } else if (list.spanish || list.es || list.prompt || list.sentence) {
+          list = [list];
+        }
       }
+
+      if (!Array.isArray(list) || list.length === 0) {
+        ECA.showToast('El archivo JSON debe contener un arreglo de frases para Translate Lab.');
+        return;
+      }
+
+      const normalized = list
+        .map((item) => {
+          if (!item || typeof item !== 'object') return null;
+          const spanish = item.spanish || item.es || item.prompt || item.sentence || '';
+          let answers = [];
+          if (Array.isArray(item.answers)) {
+            answers = item.answers.map((a) => String(a).trim()).filter(Boolean);
+          } else if (typeof item.answers === 'string' && item.answers.trim()) {
+            answers = [item.answers.trim()];
+          } else if (item.answer) {
+            answers = [String(item.answer).trim()];
+          } else if (item.english) {
+            answers = [String(item.english).trim()];
+          } else if (item.en) {
+            answers = [String(item.en).trim()];
+          }
+
+          if (!spanish || answers.length === 0) return null;
+          return {
+            verb: item.verb || '',
+            spanish: String(spanish).trim(),
+            answers,
+            hint: item.hint ? String(item.hint).trim() : ''
+          };
+        })
+        .filter(Boolean);
+
+      if (normalized.length === 0) {
+        ECA.showToast('No se encontraron frases válidas (requiere "spanish" y "answers").');
+        return;
+      }
+
+      this.items = normalized;
+      this.restart();
+      ECA.showToast(`Se cargaron ${normalized.length} frases para Translate Lab.`);
     },
 
     onShow() {

@@ -418,7 +418,8 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente estas claves:
       const model = answers[0] || '';
 
       const numLabel = String(this.currentIndex + 1).padStart(2, '0');
-      this.els.stepBadge.textContent = `${numLabel} · Pasado Simple`;
+      const topicLabel = item.verb ? item.verb : 'Pasado Simple';
+      this.els.stepBadge.textContent = `${numLabel} · ${topicLabel}`;
       this.els.spanishPrompt.textContent = item.spanish || '';
 
       // Hint
@@ -548,6 +549,20 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente estas claves:
           list = list[wrapperKey];
         } else if (list.spanish || list.es || list.prompt || list.sentence) {
           list = [list];
+        } else {
+          // Support category-grouped format (e.g. { "Present Perfect": [{ text, hint, translation }], ... })
+          const grouped = [];
+          Object.entries(list).forEach(([category, arr]) => {
+            if (!Array.isArray(arr)) return;
+            arr.forEach((entry) => {
+              if (entry && typeof entry === 'object') {
+                grouped.push({ ...entry, _category: category });
+              }
+            });
+          });
+          if (grouped.length > 0) {
+            list = grouped;
+          }
         }
       }
 
@@ -559,7 +574,7 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente estas claves:
       const normalized = list
         .map((item) => {
           if (!item || typeof item !== 'object') return null;
-          const spanish = item.spanish || item.es || item.prompt || item.sentence || '';
+          const spanish = item.spanish || item.es || item.prompt || item.translation || item.sentence || '';
           let answers = [];
           if (Array.isArray(item.answers)) {
             answers = item.answers.map((a) => String(a).trim()).filter(Boolean);
@@ -571,11 +586,13 @@ Responde ÚNICAMENTE con el JSON válido usando exactamente estas claves:
             answers = [String(item.english).trim()];
           } else if (item.en) {
             answers = [String(item.en).trim()];
+          } else if (item.text) {
+            answers = [String(item.text).replace(/\[|\]/g, '').trim()];
           }
 
           if (!spanish || answers.length === 0) return null;
           return {
-            verb: item.verb || '',
+            verb: item.verb || item._category || '',
             spanish: String(spanish).trim(),
             answers,
             hint: item.hint ? String(item.hint).trim() : ''
